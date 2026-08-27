@@ -23,7 +23,7 @@ function templateScripts(b) {
   ];
 }
 
-const lc = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+const lc = (s) => (s && !/^[A-Z]{2}/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s); // leave acronyms (US, UK) alone
 
 async function claudeScripts(brief, apiKey) {
   const model = process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001';
